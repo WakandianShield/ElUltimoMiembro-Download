@@ -5,7 +5,7 @@ if (menu && nav) {
     menu.classList.toggle('active', open);
     nav.classList.toggle('active', open);
     menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.setAttribute('aria-label', open ? 'Cerrar menu' : 'Abrir menu');
   };
   menu.addEventListener('click', () => set(menu.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (event) => { if (event.target.closest('a')) set(false); });
