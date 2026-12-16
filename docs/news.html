@@ -19,7 +19,7 @@
     <link rel="icon" type="ico" href="MEDIA_EUM/Icono.ico">
     <link rel="stylesheet" href="styles.css">
     <script src="hamburger_bnt.js" defer></script>
-    <script src="site.js" defer></script>
+
     <link rel="canonical" href="https://wakandianshield.github.io/ElUltimoMiembro-Download/news.html">
     <link rel="stylesheet" href="migration.css?v=website">
     <style>
@@ -38,8 +38,8 @@
         .news-page .news-reverse .news-image { order: 1; }
         .news-page .news-copy { min-width: 0; width: 100%; box-sizing: border-box; margin: 0; }
         .news-page .news-date { color: #f1cb91; }
-        .news-page .filters { margin: 2rem auto 3rem; }
-        .news-page .filters[hidden] { display: none; }
+
+
         @media (max-width: 768px) {
             .news-page .news-list > article.info-section { grid-template-columns: minmax(0, 1fr); margin-bottom: 2.5rem; }
             .news-page .news-reverse .news-image { order: 0; }
@@ -89,32 +89,31 @@
 <section class="about-hero">
     <div class="about-hero-content">
         <h1>NOVEDADES</h1>
-        <p>Del primer paquete para Windows a la web actual. Filtra los avances por tema.</p>
+        <p>Del primer lanzamiento para Windows a las novedades del juego y su sitio.</p>
     </div>
 </section>
-<section class="information" aria-label="Registro de cambios">
-<div data-filters hidden class="filters" role="group" aria-label="Filtrar novedades"><button type="button" class="tab-btn" data-filter="all" aria-pressed="true">Todas</button><button type="button" class="tab-btn" data-filter="web" aria-pressed="false">Sitio</button><button type="button" class="tab-btn" data-filter="juego" aria-pressed="false">Juego</button><button type="button" class="tab-btn" data-filter="descarga" aria-pressed="false">Descarga</button></div>
-<p class="sr-only" role="status" data-count></p>
+<section class="information" aria-label="Registro de cambios" style="padding-top:clamp(2rem, 6vw, 5rem)">
+
 <div class="timeline news-list">
-<article class="info-section" data-category="web">
+<article class="info-section">
+    <div class="news-image"><img src="assets/gameplay.webp" alt="Menu principal del juego" loading="lazy" decoding="async"></div>
+    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-12-16">16 dic 2026</time> · Gameplay</p><h2 class="item1">Gameplay completo en YouTube</h2><p>Ya puedes ver el gameplay completo desde la seccion Gameplay de Inicio. La grabacion tambien esta disponible en el canal de YouTube.</p><a class="footer-link text-link" href="index.html#gameplay">Ver el gameplay</a></div>
+</article>
+<article class="info-section news-reverse">
+    <div class="news-image"><img src="assets/bosque.webp" alt="Bosque de los Susurros" loading="lazy" decoding="async"></div>
+    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-12-15">15 dic 2026</time> · Descarga</p><h2 class="item1">El juego ahora se descarga en un solo .exe</h2><p>La version para Windows ya no requiere bajar ni descomprimir el ZIP completo. El juego se distribuye en un archivo .exe.</p></div>
+</article>
+<article class="info-section">
     <div class="news-image"><img src="assets/logo-del-juego.png" alt="Logo original de El Ultimo Miembro" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-12-13">13 dic 2026</time> · Sitio</p><h2 class="item1">El sitio original se muda a Download</h2><p>Se traslado el sitio original con su diseño, sus paginas y su historial. Novedades ahora reune los cambios del proyecto y distingue el sitio del juego. El ejecutable no cambio con la publicacion web.</p><a class="footer-link text-link" href="https://github.com/WakandianShield/ElUltimoMiembro-Download/commits/main/docs/">Ver historial de la web ↗</a></div>
+    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-12-13">13 dic 2026</time> · Sitio</p><h2 class="item1">El juego ya tiene su pagina oficial</h2><p>Este sitio reune la historia, los mapas y el gameplay. Aqui se publican los anuncios y las novedades de El Ultimo Miembro.</p></div>
 </article>
-<article class="info-section news-reverse" data-category="descarga">
-    <div class="news-image"><img src="assets/bosque.webp" alt="Bosque de los Susurros, escenario del juego" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-03-01">01 mar 2026</time> · Descarga</p><h2 class="item1">Guia de instalacion y requisitos</h2><p>Se actualizaron las instrucciones de descarga y los pasos para extraer y abrir el juego en Windows.</p><a class="footer-link text-link" href="https://github.com/WakandianShield/ElUltimoMiembro-Download/commit/791c0e2984b57320d82e8aa6fce07cf2c80d7567">Ver commit publico ↗</a></div>
+<article class="info-section news-reverse">
+    <div class="news-image"><img src="assets/imperio.webp" alt="Ciudadela de Jetx" loading="lazy" decoding="async"></div>
+    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-01-21">21 ene 2026</time> · Desarrollo</p><h2 class="item1">Primer commit del codigo fuente</h2><p>El 21 de enero de 2026 se hizo el primer commit del repositorio SourceCode de El Ultimo Miembro. Esa fecha corresponde al codigo, no al lanzamiento de la primera descarga.</p></div>
 </article>
-<article class="info-section" data-category="descarga">
-    <div class="news-image"><img src="assets/gameplay.webp" alt="Menu principal del gameplay" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-02-21">21 feb 2026</time> · Descarga</p><h2 class="item1">Gameplay disponible</h2><p>Se agrego el enlace al gameplay a la guia del paquete. Puedes ver el menu y la presentacion del juego antes de descargarlo.</p><a class="footer-link text-link" href="https://www.youtube.com/watch?v=oWEGBmD22DI">Ver gameplay ↗</a></div>
-</article>
-<article class="info-section news-reverse" data-category="juego">
-    <div class="news-image"><img src="assets/imperio.webp" alt="Ciudadela de Jetx, escenario del juego" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-01-21">21 ene 2026</time> · Juego</p><h2 class="item1">Consolidacion del proyecto de escritorio</h2><p>El RPG de escritorio ya reunia la creacion de personaje, los combates por turnos, el mapa con marcas y un inventario separado por tipo de objeto. Esta entrada documenta el avance del codigo, no un parche del ZIP de noviembre.</p></div>
-</article>
-<article class="info-section" data-category="descarga">
-    <div class="news-image"><img src="assets/zona-heroes_caidos.webp" alt="Isla de los Heroes Caidos, inicio de la aventura" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2025-11-26">26 nov 2025</time> · Descarga</p><h2 class="item1">Primer paquete publico para Windows</h2><p>El repositorio de descarga incorporo el ejecutable y sus recursos para extraer y jugar.</p><a class="footer-link text-link" href="https://github.com/WakandianShield/ElUltimoMiembro-Download/commits/main/">Ver historial de Download ↗</a></div>
+<article class="info-section">
+    <div class="news-image"><img src="assets/zona-heroes_caidos.webp" alt="Isla de los Heroes Caidos" loading="lazy" decoding="async"></div>
+    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2025-11-26">26 nov 2025</time> · Lanzamiento</p><h2 class="item1">Primera publicacion del juego</h2><p>Se publico el primer paquete de El Ultimo Miembro para Windows, con el ejecutable y los recursos necesarios dentro de un ZIP.</p></div>
 </article>
 </div></section></main>
 

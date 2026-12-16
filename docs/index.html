@@ -110,17 +110,63 @@
         .home-journal .gameplay-original > h2 { text-align: center; }
         .gameplay-original > iframe {
             display: block;
-            width: min(100%, 46rem);
+            width: min(100%, 55rem, 115svh);
             height: auto;
             aspect-ratio: 16 / 9;
-            margin: 0 auto 1.25rem;
+            margin: 0 auto;
             border: 0;
             border-radius: 20px;
             box-shadow: rgba(0, 0, 0, .35) 0 5px 15px;
         }
-        .gameplay-original > .btn-comprar { width: auto; max-width: 100%; }
+
         @media (max-width: 768px), (orientation: portrait) {
             .gameplay-original > iframe { height: auto; aspect-ratio: 16 / 9; }
+        }
+        #home.main { box-sizing: border-box; min-height: 100vh; min-height: 100svh; }
+        main.home-journal { padding-block: 0; }
+        .home-journal > .journal-section,
+        .home-journal > .journal-section + .journal-section {
+            box-sizing: border-box;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding-block: clamp(2.75rem, 7svh, 5rem);
+        }
+        .home-journal > .journal-section > h2 { text-align: center; }
+        .home-journal .journal-world {
+            width: min(100%, 62rem);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(.4rem, 1.6vw, 1rem);
+        }
+        .home-journal .journal-world figure:first-child { grid-column: auto; }
+        .home-journal .journal-world img {
+            width: 100%;
+            max-height: clamp(4rem, 17svh, 10rem);
+        }
+        .home-journal .journal-world figcaption {
+            padding: .45rem .2rem;
+            font-size: clamp(.72rem, 1.6vw, 1rem);
+            line-height: 1.2;
+        }
+        .home-journal .journal-steps { width: min(100%, 48rem); margin-bottom: 0; }
+        .home-journal .journal-faq > details { width: min(100%, 44rem); }
+        .home-journal .journal-faq > details > summary { text-align: center; }
+        .home-journal .journal-faq > details > p { margin-inline: auto; text-align: center; }
+        @media (max-width: 480px) {
+            .home-journal .journal-world img { border-radius: 14px; }
+            .home-journal .journal-section > h2 { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+            .home-journal .journal-faq > details { margin-top: .3rem; padding-block: .45rem; }
+        }
+        @media (max-height: 560px) and (orientation: landscape) {
+            .home-journal > .journal-section, .home-journal > .journal-section + .journal-section { padding-block: 2rem; }
+            .home-journal .journal-section > h2 { font-size: clamp(1.5rem, 6vh, 2.3rem); }
+            .home-journal .journal-world { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+            .home-journal .journal-world img { max-height: 18svh; }
+            .home-journal .gameplay-original > iframe { width: min(100%, 108svh); }
         }
     </style>
 </head>
@@ -192,8 +238,9 @@
         <p class="journal-label">EN ACCION</p>
         <h2 id="gameplay-titulo">Gameplay</h2>
         <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/oWEGBmD22DI?controls=0&amp;mute=1" title="Gameplay de El Ultimo Miembro" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <a class="btn-comprar" href="https://www.youtube.com/watch?v=oWEGBmD22DI">Ver gameplay en YouTube</a>
+
     </section><div id="faq" class="journal-section journal-faq">
+        <p class="journal-label">DUDAS DEL JUEGO</p>
         <h2 >PREGUNTAS FRECUENTES</h2>
         <details>
             <summary>Cual es el objetivo principal del juego?</summary>
