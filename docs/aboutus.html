@@ -19,9 +19,62 @@
     <link rel="icon" type="ico" href="MEDIA_EUM/Icono.ico">
     <link rel="stylesheet" href="styles.css">
     <script src="hamburger_bnt.js" defer></script>
-    <script src="developers_cards.js" defer></script>
+
     <link rel="canonical" href="https://wakandianshield.github.io/ElUltimoMiembro-Download/aboutus.html">
     <link rel="stylesheet" href="migration.css?v=original">
+    <style>
+        .developer-flip {
+            display: block;
+            width: min(78vw, 17rem);
+            aspect-ratio: 4 / 5;
+            margin-inline: auto;
+            padding: 0;
+            border: 0;
+            border-radius: 30px;
+            background: none;
+            color: inherit;
+            cursor: pointer;
+            perspective: 900px;
+        }
+        .developer-flip:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; }
+        .developer-flip-inner {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform .55s ease;
+        }
+        .developer-flip-photo, .developer-flip-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            backface-visibility: hidden;
+        }
+        .developer-flip-photo { display: block; object-fit: cover; object-position: center; }
+        .developer-flip-back.vision-text-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .8rem;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 1.25rem;
+            transform: rotateY(180deg);
+        }
+        .developer-flip-name { font: 400 clamp(1.1rem, 4vw, 1.55rem) 'Minecraft', sans-serif; color: var(--gold); }
+        .developer-flip-role { font: 400 1rem/1.45 'Segoe UI', sans-serif; }
+        .developer-flip[aria-pressed="true"] .developer-flip-inner { transform: rotateY(180deg); }
+        @media (hover: hover) and (pointer: fine) {
+            .developer-flip:hover .developer-flip-inner { transform: rotateY(180deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .developer-flip-inner { transition: none; }
+        }
+    </style>
 </head>
 <body class="aboutus-body" id="about-us">
 
@@ -121,23 +174,28 @@
     </div>
 
     <section class="developers">
-        <div class="developers-overlay"></div>
         <div class="developers-content">
-            <h2>NUESTOS DESARROLLADORES</h2>
-         
-         
-         
-        <div class="card">
-            <div class="card__content">
-                <p class="card__title">Santiago Gallardo</p>
-                <p class="card__description">
-                Fundador y Desarrollador Principal
-                <br>
-
-                </p>
-            </div>
-        </div>    
+            <h2>NUESTROS DESARROLLADORES</h2>
+            <button type="button" class="developer-flip" aria-label="Santiago Gallardo, fundador y desarrollador principal" aria-pressed="false">
+                <span class="developer-flip-inner" aria-hidden="true">
+                    <img src="MEDIA_EUM/YO.png" class="developer-flip-photo" alt="" loading="lazy" decoding="async">
+                    <span class="vision-text-container developer-flip-back">
+                        <strong class="developer-flip-name">Santiago Gallardo</strong>
+                        <span class="developer-flip-role">Fundador y Desarrollador Principal</span>
+                    </span>
+                </span>
+            </button>
+        </div>
     </section>
+    <script>
+        for (const card of document.querySelectorAll('.developer-flip')) {
+            card.addEventListener('click', event => {
+                if (event.detail === 0 || event.pointerType === 'touch' || !matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
+                }
+            });
+        }
+    </script>
 
     <footer>
         <div class="footer-links">  
