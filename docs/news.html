@@ -37,7 +37,33 @@
         }
         .news-page .news-reverse .news-image { order: 1; }
         .news-page .news-copy { min-width: 0; width: 100%; box-sizing: border-box; margin: 0; }
-        .news-page .news-date { color: #f1cb91; }
+        .news-page .news-meta {
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr);
+            grid-template-areas: "date title";
+            align-items: baseline;
+            column-gap: clamp(.45rem, 2vw, 1.2rem);
+            margin-bottom: .9rem;
+        }
+        .news-page .news-reverse .news-meta {
+            grid-template-columns: minmax(0, 1fr) max-content;
+            grid-template-areas: "title date";
+        }
+        .news-page .news-meta h2 {
+            grid-area: title;
+            margin: 0;
+            min-width: 0;
+            font-size: clamp(1.08rem, 2.4vw, 1.8rem);
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+        .news-page .news-reverse .news-meta h2 { text-align: left; }
+        .news-page .news-meta .news-date {
+            grid-area: date;
+            color: #f1cb91;
+            font-size: clamp(.68rem, 1.4vw, .92rem);
+            white-space: nowrap;
+        }
 
 
         @media (max-width: 768px) {
@@ -98,23 +124,23 @@
 <div class="timeline news-list">
 <article class="info-section">
     <div class="news-image"><img src="assets/gameplay.webp" alt="Menu principal del juego" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-12-16">16 dic 2026</time></p><h2 class="item1">Gameplay completo en YouTube</h2><p>Ya puedes ver el gameplay completo desde la seccion Gameplay de Inicio. La grabacion tambien esta disponible en el canal de YouTube.</p><a class="footer-link text-link" href="index.html#gameplay">Ver el gameplay</a></div>
+    <div class="vision-text-container news-copy"><header class="news-meta"><h2 class="item1">Gameplay completo en YouTube</h2><time class="news-date" datetime="2026-12-16">16 dic 2026</time></header><p>Ya puedes ver el gameplay completo desde la seccion Gameplay de Inicio. La grabacion tambien esta disponible en el canal de YouTube.</p><a class="footer-link text-link" href="index.html#gameplay">Ver el gameplay</a></div>
 </article>
 <article class="info-section news-reverse">
     <div class="news-image"><img src="MEDIA_EUM/Icono.ico" alt="Icono de El Ultimo Miembro" class="news-icon" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-12-15">15 dic 2026</time></p><h2 class="item1">El juego ahora se descarga en un solo .exe</h2><p>La version para Windows ya no requiere bajar ni descomprimir el ZIP completo. El juego se distribuye en un archivo .exe.</p></div>
+    <div class="vision-text-container news-copy"><header class="news-meta"><h2 class="item1">El juego ahora se descarga en un solo .exe</h2><time class="news-date" datetime="2026-12-15">15 dic 2026</time></header><p>La version para Windows ya no requiere bajar ni descomprimir el ZIP completo. El juego se distribuye en un archivo .exe.</p></div>
 </article>
 <article class="info-section">
     <div class="news-image"><img src="MEDIA_EUM/logo.png" alt="Logo original de El Ultimo Miembro" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2026-12-13">13 dic 2026</time></p><h2 class="item1">El juego ya tiene su pagina oficial</h2><p>Este sitio reune la historia, los mapas y el gameplay. Aqui se publican los anuncios y las novedades de El Ultimo Miembro.</p></div>
+    <div class="vision-text-container news-copy"><header class="news-meta"><h2 class="item1">El juego ya tiene su pagina oficial</h2><time class="news-date" datetime="2026-12-13">13 dic 2026</time></header><p>Este sitio reune la historia, los mapas y el gameplay. Aqui se publican los anuncios y las novedades de El Ultimo Miembro.</p></div>
 </article>
 <article class="info-section news-reverse">
     <div class="news-image"><img src="assets/zona-heroes_caidos.webp" alt="Isla de los Heroes Caidos" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2025-11-26">26 nov 2025</time></p><h2 class="item1">Primera publicacion del juego</h2><p>Se publico el primer paquete de El Ultimo Miembro para Windows, con el ejecutable y los recursos necesarios dentro de un ZIP.</p></div>
+    <div class="vision-text-container news-copy"><header class="news-meta"><h2 class="item1">Primera publicacion del juego</h2><time class="news-date" datetime="2025-11-26">26 nov 2025</time></header><p>Se publico el primer paquete de El Ultimo Miembro para Windows, con el ejecutable y los recursos necesarios dentro de un ZIP.</p></div>
 </article>
 <article class="info-section">
     <div class="news-image"><img src="assets/imperio.webp" alt="Ciudadela de Jetx" loading="lazy" decoding="async"></div>
-    <div class="vision-text-container news-copy"><p class="news-date"><time datetime="2025-11-19" title="Fecha aproximada">19 nov 2025</time></p><h2 class="item1">Desarrollo de El Ultimo Miembro</h2><p>Una mirada a la etapa previa al lanzamiento, cuando el juego ya combinaba la creacion de personajes, la exploracion y el combate por turnos. La fecha es aproximada.</p></div>
+    <div class="vision-text-container news-copy"><header class="news-meta"><h2 class="item1">Desarrollo de El Ultimo Miembro</h2><time class="news-date" datetime="2025-11-19" title="Fecha aproximada">19 nov 2025</time></header><p>Una mirada a la etapa previa al lanzamiento, cuando el juego ya combinaba la creacion de personajes, la exploracion y el combate por turnos. La fecha es aproximada.</p></div>
 </article>
 </div></section></main>
 
