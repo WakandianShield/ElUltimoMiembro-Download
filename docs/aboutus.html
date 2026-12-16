@@ -23,9 +23,14 @@
     <link rel="canonical" href="https://wakandianshield.github.io/ElUltimoMiembro-Download/aboutus.html">
     <link rel="stylesheet" href="migration.css?v=original">
     <style>
+        .developers .developers-content { width: min(100%, 54rem); }
+        .developers-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(.8rem, 3vw, 1.5rem); width: 100%;
+        }
         .developer-flip {
             display: block;
-            width: min(78vw, 17rem);
+            width: 100%;
             aspect-ratio: 4 / 5;
             margin-inline: auto;
             padding: 0;
@@ -54,6 +59,13 @@
             backface-visibility: hidden;
         }
         .developer-flip-photo { display: block; object-fit: cover; object-position: center; }
+        .developer-flip-initials {
+            display: grid;
+            place-items: center;
+            background: var(--purple-glass);
+            color: var(--gold);
+            font: 400 clamp(1.8rem, 5vw, 3.5rem) 'Minecraft', sans-serif;
+        }
         .developer-flip-back.vision-text-container {
             display: flex;
             flex-direction: column;
@@ -70,6 +82,12 @@
         .developer-flip[aria-pressed="true"] .developer-flip-inner { transform: rotateY(180deg); }
         @media (hover: hover) and (pointer: fine) {
             .developer-flip:hover .developer-flip-inner { transform: rotateY(180deg); }
+        }
+        @media (max-width: 660px) {
+            .developers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .developer-flip-back.vision-text-container { padding: .65rem; gap: .5rem; }
+            .developer-flip-name { font-size: clamp(.9rem, 3.5vw, 1.25rem); }
+            .developer-flip-role { font-size: clamp(.76rem, 3vw, .95rem); line-height: 1.35; }
         }
         @media (prefers-reduced-motion: reduce) {
             .developer-flip-inner { transition: none; }
@@ -176,6 +194,7 @@
     <section class="developers">
         <div class="developers-content">
             <h2>NUESTROS DESARROLLADORES</h2>
+            <div class="developers-grid">
             <button type="button" class="developer-flip" aria-label="Santiago Gallardo, fundador y desarrollador principal" aria-pressed="false">
                 <span class="developer-flip-inner" aria-hidden="true">
                     <img src="MEDIA_EUM/YO.png" class="developer-flip-photo" alt="" loading="lazy" decoding="async">
@@ -185,6 +204,52 @@
                     </span>
                 </span>
             </button>
+            <button type="button" class="developer-flip" aria-label="Edgar Gutierrez: Diseño y programacion del mapa." aria-pressed="false">
+                <span class="developer-flip-inner" aria-hidden="true">
+                    <span class="developer-flip-photo developer-flip-initials">EG</span>
+                    <span class="vision-text-container developer-flip-back">
+                        <strong class="developer-flip-name">Edgar Gutierrez</strong>
+                        <span class="developer-flip-role">Diseño y programacion del mapa.</span>
+                    </span>
+                </span>
+            </button>
+            <button type="button" class="developer-flip" aria-label="Gabriel Emiliano: Creacion de la historia y el mapa. Apoyo en la programacion del mapa y los enemigos." aria-pressed="false">
+                <span class="developer-flip-inner" aria-hidden="true">
+                    <span class="developer-flip-photo developer-flip-initials">GE</span>
+                    <span class="vision-text-container developer-flip-back">
+                        <strong class="developer-flip-name">Gabriel Emiliano</strong>
+                        <span class="developer-flip-role">Creacion de la historia y el mapa. Apoyo en la programacion del mapa y los enemigos.</span>
+                    </span>
+                </span>
+            </button>
+            <button type="button" class="developer-flip" aria-label="Andre Heredia: Apoyo en la programacion del mapa y en la colocacion de NPCs." aria-pressed="false">
+                <span class="developer-flip-inner" aria-hidden="true">
+                    <span class="developer-flip-photo developer-flip-initials">AH</span>
+                    <span class="vision-text-container developer-flip-back">
+                        <strong class="developer-flip-name">Andre Heredia</strong>
+                        <span class="developer-flip-role">Apoyo en la programacion del mapa y en la colocacion de NPCs.</span>
+                    </span>
+                </span>
+            </button>
+            <button type="button" class="developer-flip" aria-label="Pablo Lomeli: Apoyo en la creacion de sprites." aria-pressed="false">
+                <span class="developer-flip-inner" aria-hidden="true">
+                    <span class="developer-flip-photo developer-flip-initials">PL</span>
+                    <span class="vision-text-container developer-flip-back">
+                        <strong class="developer-flip-name">Pablo Lomeli</strong>
+                        <span class="developer-flip-role">Apoyo en la creacion de sprites.</span>
+                    </span>
+                </span>
+            </button>
+            <button type="button" class="developer-flip" aria-label="Rodrigo Salcido: Apoyo en la creacion de sprites." aria-pressed="false">
+                <span class="developer-flip-inner" aria-hidden="true">
+                    <span class="developer-flip-photo developer-flip-initials">RS</span>
+                    <span class="vision-text-container developer-flip-back">
+                        <strong class="developer-flip-name">Rodrigo Salcido</strong>
+                        <span class="developer-flip-role">Apoyo en la creacion de sprites.</span>
+                    </span>
+                </span>
+            </button>
+            </div>
         </div>
     </section>
     <script>
